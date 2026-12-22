@@ -1,0 +1,230 @@
+# ===========================================================================
+#   AdvancedAntiCheat v2.0  -  config.yml
+#   Colors use '&' codes. /ac reload applies changes without restarting.
+#   Every value has a built-in default - if you delete a line the default is used.
+# ===========================================================================
+
+general:
+  prefix: "&8[&cAntiCheat&8] &7"
+  # Players with a ping above this are NOT checked (avoids false flags/punishments on lag)
+  max-ping: 1200
+  # Grace time (ms) after joining / teleporting / respawning in which movement is not checked
+  join-grace-ms: 4000
+  teleport-grace-ms: 1500
+  # If one server tick takes longer than this (ms) the server counts as "lagging" and timing checks pause
+  lag-threshold-ms: 120
+  # Names starting with this prefix are ignored (Bedrock players via Geyser/Floodgate). Empty = disabled
+  exempt-name-prefix: "."
+  # Permission that fully exempts a player from all checks
+  bypass-permission: "anticheat.bypass"
+
+mitigation:
+  # Cancel illegal actions (illegal hits, placements, clicks...) in addition to flagging
+  cancel-events: true
+  # Move the player back to the last safe location once a movement check reaches this VL
+  setback-after-vl: 3.0
+  # NoFall: apply the missing fall damage when NoFallA flags
+  nofall-apply-damage: true
+
+alerts:
+  enabled: true
+  console: true
+  # Minimum milliseconds between two alerts of the same player + same check (VL still counts)
+  cooldown-ms: 1500
+  # Do not show alerts below this VL
+  min-vl: 0.0
+  # Placeholders: {player} {check} {info} {vl} {kick} {ban} {ping} {category}
+  format: "&8[&cAC&8] &f{player} &7flagged &c{check} &8(&7{info}&8) &7VL: &c{vl}&8/&c{kick} &8| &7{ping}ms"
+
+# Violation level decay: every interval each VL is reduced by amount
+decay:
+  interval-seconds: 30
+  amount: 0.5
+
+punishments:
+  # false = dry-run mode: only alerts, never kicks/bans
+  enabled: true
+  # Total VL = sum of the VL of ALL checks. Reaching these also punishes.
+  total-kick-vl: 60.0
+  total-ban-vl: 150.0
+  kick:
+    # Kicks inside the window below. After this many kicks the next punishment is a BAN.
+    kicks-before-ban: 3
+    window-minutes: 30
+    # After a kick the VL of that check is multiplied by this (so repeating offenders get punished quicker)
+    vl-after-kick-multiplier: 0.5
+    broadcast: true
+    # builtin = player.kickPlayer(...)   command = run the commands below instead
+    mode: builtin
+    commands:
+      - "kick {player} {reason}"
+  ban:
+    # Duration of the ban: examples 30m, 1h, 12h, 1d, 7d, 1d12h
+    duration: "1h"
+    broadcast: true
+    # builtin = Bukkit tempban (no other plugin needed)
+    # command = run commands below (e.g. for LiteBans / EssentialsX / AdvancedBan)
+    mode: builtin
+    commands:
+      - "tempban {player} {duration} {reason}"
+
+logging:
+  # Writes every flag to plugins/AdvancedAntiCheat/logs/flags-DATE.log
+  enabled: true
+  # Delete log files older than this many days (0 = never)
+  keep-days: 14
+
+# ===========================================================================
+#  FREEZE / SCREENSHARE  (/esmpl freeze <player>)
+# ===========================================================================
+freeze:
+  invulnerable: true
+  blindness: false
+  block-inventory: true
+  # Frozen players can only use these commands (without the slash)
+  allowed-commands: [msg, tell, w, r, reply]
+  # Chat of frozen players is only visible to staff (esmpl.use) and themselves
+  private-chat: true
+  reminder-ticks: 40
+  chat-reminder-seconds: 20
+  # What happens when a frozen player quits (logs out to dodge the screenshare)
+  logout-punish:
+    enabled: true
+    # builtin ban or run commands
+    mode: builtin
+    duration: "7d"
+    reason: "Logged out while frozen (ScreenShare)"
+    commands:
+      - "tempban {player} {duration} {reason}"
+  title: "&c&lYOU ARE FROZEN"
+  subtitle: "&7Do NOT log out! Join the screenshare."
+  chat-lines:
+    - "&8&m                                                  "
+    - "&c&lYOU HAVE BEEN FROZEN &7by &f{staff}"
+    - "&7You are suspected of using cheats. Do &cNOT&7 log out,"
+    - "&7do not close or delete anything and follow staff instructions."
+    - "&7Logging out will result in a &c{logout_duration}&7 ban."
+    - "&8&m                                                  "
+
+# ===========================================================================
+#  THRESHOLDS  (tune the sensitivity of the individual checks)
+# ===========================================================================
+thresholds:
+  simulation:
+    max-horizontal: 0.42          # blocks/tick (sprint-jump ~0.36). Multiplied by Speed effect
+    liquid-max-horizontal: 0.70
+    ice-multiplier: 1.9
+    speed-effect-multiplier: 0.2  # per Speed level
+    buffer: 4.0                   # violations needed before flagging speed
+    vertical-tolerance: 0.05      # gravity prediction tolerance
+    fly-buffer: 3.0
+    jump-tolerance: 0.08
+  wall-climb:
+    max-climb: 1.5
+  timer:
+    max-balance-ms: 160.0
+    violations-to-flag: 3
+    violation-window-ms: 5000
+  negative-timer:
+    min-speed: 0.70
+    samples: 40
+  aim-duplicate-look:
+    min-delta: 3.0
+    repeat: 8
+  aim-modulo360:
+    max-delta: 320.0
+  bad-packet-b:
+    max-horizontal: 1.5
+  bad-packet-e:
+    stall-events: 25
+  bad-packet-j:
+    toggles: 6
+    window-ms: 3000
+  bad-packet-k:
+    noclip-events: 4
+  bad-packet-l:
+    max-distance: 10.0
+  bad-packet-m:
+    events: 10
+  bad-packet-o:
+    ping-spike: 700
+    spikes: 3
+    window-seconds: 60
+  bad-packet-p:
+    max-clicks-per-second: 40
+  bad-packet-h:
+    window-ms: 500
+  no-fall:
+    min-distance: 4.0
+  no-slow-a:
+    max-horizontal: 0.12
+    events: 8
+  no-slow-b:
+    events: 8
+  reach:
+    max-survival: 3.0
+    max-creative: 5.0
+    tolerance: 0.35
+    ping-factor: 0.0008           # extra reach per ms of ping (max 400ms counted)
+  aims:
+    max-angle: 30.0               # degrees between crosshair and target hitbox
+    snap-degrees: 60.0
+    snap-hits: 5
+    multi-target-ms: 60
+  autoclicker:
+    max-cps: 25
+    min-stddev-ms: 6.0
+    samples: 40
+  post:
+    max-actions-per-tick: 4
+  anti-kb:
+    min-velocity: 0.30
+    min-ratio: 0.25
+  fast-break:
+    tolerance: 0.65               # 0.65 = flag if faster than 65% of the fastest possible time
+    # Flag block breaks that had no start-digging event (Nuker). Can false-flag VeinMiner/TreeCapitator plugins!
+    require-dig-start: false
+  xray:
+    min-hidden: 5
+    min-ratio: 0.20
+    window-minutes: 10
+    ores: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE, ANCIENT_DEBRIS, GOLD_ORE, DEEPSLATE_GOLD_ORE]
+  far-place:
+    max-survival: 5.0
+    max-creative: 6.2
+  fabricated-place:
+    tolerance: 0.3
+  position-place:
+    expand: 0.3
+  rotation-place:
+    max-delta: 100.0
+    window-ms: 60
+  duplicate-rot-place:
+    epsilon: 0.0001
+  scaffold:
+    min-interval-ms: 120
+    min-count: 3
+  entity-control:
+    max-speed: 1.3
+    min-moves: 3
+
+# ===========================================================================
+#  MESSAGES
+# ===========================================================================
+messages:
+  no-permission: "{prefix}&cYou do not have permission."
+  player-not-found: "{prefix}&cPlayer not found: &f{player}"
+  reloaded: "{prefix}&aConfiguration reloaded."
+  alerts-on: "{prefix}&aAlerts enabled."
+  alerts-off: "{prefix}&cAlerts disabled."
+  kick-screen: "&c&lAntiCheat\n\n&7You were kicked for suspicious activity.\n&7Reason: &f{check}\n\n&8If this is a mistake contact staff."
+  ban-screen: "&c&lAntiCheat\n\n&7You were temporarily banned for cheating.\n&7Reason: &f{check}\n&7Duration: &f{duration}\n\n&8If this is a mistake contact staff."
+  kick-broadcast: "{prefix}&f{player} &7was kicked for &c{check}&7."
+  ban-broadcast: "{prefix}&f{player} &7was banned for &c{duration} &7- &c{check}&7."
+  freeze-staff: "{prefix}&f{player} &7was frozen by &f{staff}&7."
+  unfreeze-staff: "{prefix}&f{player} &7was unfrozen by &f{staff}&7."
+  freeze-unfrozen: "&aYou have been unfrozen. Thanks for your cooperation."
+  freeze-no-move: "&cYou are frozen and cannot do that."
+  freeze-logout-staff: "{prefix}&c{player} &7logged out while frozen! Punishment applied."
+  freeze-rejoin-staff: "{prefix}&e{player} &7rejoined while still frozen."
+  freeze-bypass: "{prefix}&cYou cannot freeze this player."

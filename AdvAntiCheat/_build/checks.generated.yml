@@ -1,0 +1,325 @@
+# ===========================================================================
+#  PER-CHECK SETTINGS
+#  enabled          : turn the check on/off
+#  punish           : false = only alert staff, never kick/ban for this check
+#  kick-vl          : violation level at which the player is KICKED
+#  ban-vl           : violation level at which the player is BANNED (punishments.ban.duration, default 1h)
+#  vl-per-flag      : multiplier for violation level added per flag (0.5 = half as strict)
+#  confidence-weight: how strongly this check counts in /ac check (0.0 - 1.0)
+# ===========================================================================
+checks:
+  Simulation:   # [MOVEMENT] Movement prediction: speed, fly, hover, jump height, gravity. Detects Speed/Fly/Jesus-like movement.
+    enabled: true
+    punish: true
+    kick-vl: 15.0
+    ban-vl: 40.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  AimDuplicateLook:   # [COMBAT] Repeated identical rotation deltas (scripted/fixed rotation packets). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 20.0
+    ban-vl: 50.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.30
+  AimModulo360:   # [COMBAT] Sudden rotation of more than 320 degrees between two packets.
+    enabled: true
+    punish: true
+    kick-vl: 6.0
+    ban-vl: 15.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.70
+  BadPacketA:   # [PACKET] Duplicate/invalid hotbar slot change.
+    enabled: true
+    punish: true
+    kick-vl: 15.0
+    ban-vl: 40.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.50
+  BadPacketB:   # [PACKET] Moving independently while riding an entity (entity movement bypass). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 10.0
+    ban-vl: 25.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.60
+  BadPacketC:   # [PACKET] Interacting with / attacking yourself.
+    enabled: true
+    punish: true
+    kick-vl: 4.0
+    ban-vl: 10.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.90
+  BadPacketD:   # [PACKET] Invalid pitch (above +90 or below -90).
+    enabled: true
+    punish: true
+    kick-vl: 4.0
+    ban-vl: 10.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.90
+  BadPacketE:   # [PACKET] Position disabler (C04 -> C06): only rotation packets while hovering in air. (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 10.0
+    ban-vl: 25.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.60
+  BadPacketF:   # [PACKET] Wrong/duplicate Stop-Sprint (or Start-Sprint) packets.
+    enabled: true
+    punish: true
+    kick-vl: 15.0
+    ban-vl: 40.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.40
+  BadPacketG:   # [PACKET] Wrong/duplicate Stop-Sneak (or Start-Sneak) packets.
+    enabled: true
+    punish: true
+    kick-vl: 15.0
+    ban-vl: 40.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.40
+  BadPacketH:   # [PACKET] Attack without swing animation.
+    enabled: true
+    punish: true
+    kick-vl: 10.0
+    ban-vl: 25.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.60
+  BadPacketI:   # [PACKET] Fly ability spoof (flying without permission / toggle spam). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 5.0
+    ban-vl: 12.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  BadPacketJ:   # [PACKET] Spoofed vehicle packets (mount/dismount spam). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 10.0
+    ban-vl: 25.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.50
+  BadPacketK:   # [PACKET] Spectator disabler: spectator-only actions / noclip in survival. (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 6.0
+    ban-vl: 15.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  BadPacketL:   # [PACKET] Disabler: impossible single move distance (position packet manipulation). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 5.0
+    ban-vl: 12.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.70
+  BadPacketM:   # [PACKET] Disabler: impossible state (sprinting and sneaking together). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 15.0
+    ban-vl: 40.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.40
+  BadPacketO:   # [PACKET] KeepAlive flood / wrong KeepAlive response (abnormal ping spikes). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 10.0
+    ban-vl: 25.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.30
+  BadPacketP:   # [PACKET] Illegal inventory click (invalid slot, button or click spam).
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.70
+  BadPacketQ:   # [PACKET] Disabler: performing actions while dead or sleeping.
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.50
+  BadPacketR:   # [PACKET] Disabler: performing world actions while a container GUI is open.
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.60
+  BadPacketT:   # [PACKET] Invalid motion/position values (NaN / infinite / out of bounds).
+    enabled: true
+    punish: true
+    kick-vl: 5.0
+    ban-vl: 12.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  BadPacketU:   # [PACKET] Invalid block/use animation (using hand without a usable item). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.50
+  Reach:   # [COMBAT] Hitting entities from an illegal distance.
+    enabled: true
+    punish: true
+    kick-vl: 6.0
+    ban-vl: 15.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.90
+  CrashB:   # [PACKET] Creative inventory action while not in creative mode (fires on forks that report the event). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 2.0
+    ban-vl: 4.0
+    vl-per-flag: 1.0
+    confidence-weight: 1.00
+  NoFallA:   # [MOVEMENT] Missing / wrong fall damage (NoFall, ground spoof).
+    enabled: true
+    punish: true
+    kick-vl: 5.0
+    ban-vl: 12.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  Post:   # [PACKET] Too many actions in one tick / wrong packet order (blink, packet bursts). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 12.0
+    ban-vl: 30.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.40
+  AirLiquidPlace:   # [WORLD] Placing blocks against air / water / lava.
+    enabled: true
+    punish: true
+    kick-vl: 5.0
+    ban-vl: 12.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  DuplicateRotPlace:   # [WORLD] Abnormal rotation (delta below 10^-4) while placing.
+    enabled: true
+    punish: true
+    kick-vl: 10.0
+    ban-vl: 25.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.40
+  FabricatedPlace:   # [WORLD] Fabricated cursor: clicking a block face that cannot be seen. (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 6.0
+    ban-vl: 15.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  FarPlace:   # [WORLD] Placing blocks from too far away.
+    enabled: true
+    punish: true
+    kick-vl: 5.0
+    ban-vl: 12.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.85
+  InvalidPlace:   # [WORLD] Invalid placement data (block not adjacent to clicked block, infinite cursor). (approximation)
+    enabled: true
+    punish: true
+    kick-vl: 3.0
+    ban-vl: 8.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.90
+  PositionPlace:   # [WORLD] Placing a block without looking at it.
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.70
+  RotationPlace:   # [WORLD] Flick-placing: abnormal rotation snap right before placing.
+    enabled: true
+    punish: true
+    kick-vl: 10.0
+    ban-vl: 25.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.50
+  AntiKB:   # [COMBAT] Reduced or removed knockback.
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.75
+  FastBreak:   # [WORLD] Breaking blocks faster than physically possible.
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.75
+  NegativeTimer:   # [MOVEMENT] Timer below 0.7 / FakeLag / delayed packets.
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.50
+  NoSlowA:   # [MOVEMENT] Not slowing down while using an item (eating, bow, shield).
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.75
+  EntityControl:   # [MISC] Controlling rideable entities without saddle / at illegal speed.
+    enabled: true
+    punish: true
+    kick-vl: 5.0
+    ban-vl: 12.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  Aims:   # [COMBAT] Aim analysis: KillAura angle, aim snaps, multi-aura.
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.85
+  AutoClickers:   # [COMBAT] Autoclicker: CPS limit and click consistency. (Drag/double click may false-flag.)
+    enabled: true
+    punish: true
+    kick-vl: 10.0
+    ban-vl: 25.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.70
+  WallClimb:   # [MOVEMENT] Spider: climbing walls without a ladder/vine.
+    enabled: true
+    punish: true
+    kick-vl: 6.0
+    ban-vl: 15.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  Timer:   # [MOVEMENT] Game speed manipulation (faster than 20 ticks per second).
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80
+  NoSlowB:   # [MOVEMENT] Sprinting without enough food.
+    enabled: true
+    punish: true
+    kick-vl: 6.0
+    ban-vl: 15.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.70
+  Scaffold:   # [WORLD] Scaffold / bridge speed: placing blocks under yourself too fast.
+    enabled: true
+    punish: true
+    kick-vl: 8.0
+    ban-vl: 20.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.75
+  XRay:   # [WORLD] X-Ray: finding hidden ores far too directly (statistical).
+    enabled: true
+    punish: true
+    kick-vl: 3.0
+    ban-vl: 6.0
+    vl-per-flag: 1.0
+    confidence-weight: 0.80

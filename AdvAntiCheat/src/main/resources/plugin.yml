@@ -1,0 +1,39 @@
+name: AdvancedAntiCheat
+version: 2.0.0
+main: me.anticheat.AdvancedAntiCheat
+api-version: '1.13'
+author: me.anticheat
+description: Configurable anti-cheat with flags, violation levels, kick/1h-ban limits, cheat-confidence checks and /esmpl freeze for screenshares.
+
+commands:
+  anticheat:
+    description: AdvancedAntiCheat main command
+    aliases: [ac, aac, adac]
+    usage: /<command> help
+  esmpl:
+    description: Freeze players for screenshares
+    aliases: [screenshare]
+    usage: /<command> help
+
+permissions:
+  anticheat.admin:
+    description: Full access to all AntiCheat commands
+    default: op
+    children:
+      anticheat.staff: true
+      anticheat.notify: true
+  anticheat.staff:
+    description: check / info / history / top / checks / alerts
+    default: op
+  anticheat.notify:
+    description: Receive flag alerts
+    default: op
+  anticheat.bypass:
+    description: Bypass ALL checks
+    default: false
+  esmpl.use:
+    description: Use /esmpl (freeze / unfreeze / list)
+    default: op
+  esmpl.bypass:
+    description: Cannot be frozen
+    default: op
